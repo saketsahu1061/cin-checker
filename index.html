@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIN &amp; LLPIN Checker</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>CIN &amp; LLPIN Checker</h1>
+      <p class="subtitle">Paste Indian CINs or LLPINs below, one per line, to validate and decode them.</p>
+    </header>
+
+    <section class="input-card" aria-label="Input section">
+      <label for="id-input" class="sr-only">Paste CINs or LLPINs, one per line</label>
+      <textarea
+        id="id-input"
+        rows="6"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="L17110MH1973PLC019786&#10;U72900KA2021OPC145678&#10;AAA-1234"
+      ></textarea>
+
+      <div class="controls-row">
+        <div class="button-group">
+          <button type="button" id="btn-check" class="btn btn-primary">Check</button>
+          <button type="button" id="btn-examples" class="btn btn-secondary">Load Examples</button>
+          <button type="button" id="btn-clear" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="toggle-extract" />
+          <span>Extract CIN/LLPIN from messy rows</span>
+        </label>
+      </div>
+
+      <p id="input-hint" class="input-hint" role="status" aria-live="polite"></p>
+      <div id="progress-wrap" class="progress-wrap" hidden>
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <p>Paste CINs or LLPINs above, or click <strong>Load Examples</strong> to see how it works.</p>
+    </section>
+
+    <section id="results-section" class="results-section" hidden aria-label="Validation results">
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter results">
+          <button type="button" class="tab active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="count" id="count-all">0</span>
+          </button>
+          <button type="button" class="tab" data-filter="valid" role="tab" aria-selected="false">
+            Valid <span class="count" id="count-valid">0</span>
+          </button>
+          <button type="button" class="tab" data-filter="warning" role="tab" aria-selected="false">
+            Warnings <span class="count" id="count-warning">0</span>
+          </button>
+          <button type="button" class="tab" data-filter="invalid" role="tab" aria-selected="false">
+            Invalid <span class="count" id="count-invalid">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-export" class="btn btn-secondary">Export CSV</button>
+      </div>
+
+      <!-- Desktop Table (>= 1024px) -->
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Line</th>
+              <th>Input</th>
+              <th>Status &amp; Errors</th>
+              <th>Entity</th>
+              <th>Listed</th>
+              <th>State / ROC</th>
+              <th>Year</th>
+              <th>Company Type</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile / Tablet Cards (< 1024px) -->
+      <div id="card-list" class="card-list"></div>
+
+      <nav id="pagination" class="pagination" aria-label="Pagination" hidden>
+        <button type="button" id="btn-prev" class="btn btn-secondary">Previous</button>
+        <span id="page-info" class="page-info">Page 1 of 1</span>
+        <button type="button" id="btn-next" class="btn btn-secondary">Next</button>
+      </nav>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <strong>Offline format check only:</strong> “Structurally Valid” verifies syntax and encoded MCA metadata,
+        not whether a company is currently active in live MCA records. LLPINs are sequential keys and do not encode
+        state, year, or company type.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="./ui/app.js"></script>
+</body>
+</html>
